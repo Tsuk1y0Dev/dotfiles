@@ -58,7 +58,6 @@ return {
 			"The moon illuminates the cold steel.",
 			"Moonlight cuts through the dark void.",
 			"Silence in the night, code in the dark.",
-			"Embrace the shadows of the moonlit night."
 		}
 		dashboard.section.footer.val = quotes[math.random(#quotes)]
 		dashboard.section.footer.opts = { position = "center", hl = "Comment" }

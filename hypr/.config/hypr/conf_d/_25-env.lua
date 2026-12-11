@@ -1,5 +1,4 @@
 -- Environment
-
 hl.env("QT_QPA_PLATFORMTHEME", "gtk2")
 hl.env("XCURSOR_THEME", "Bibata-Modern-Classic")
 hl.env("XCURSOR_SIZE", "20")

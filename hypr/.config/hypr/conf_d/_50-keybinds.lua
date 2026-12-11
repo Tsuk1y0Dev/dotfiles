@@ -1,127 +1,147 @@
--- Keybinds Data
+-- Keybinds data
 
-local mod = _G.cfg.mainMod
 local shotDir = _G.cfg.screenshotDir
+local mod = _G.cfg.mainKey
+local lock_cmd =
+"hyprlock --config ~/.config/hyprlock/Hyprlock-Styles/Style-1/hyprlock.conf"
 
 -- Utility
 local function shot(target)
-    local fmt = "grimblast --notify copysave %s \"%s/$(date +'%%Y-%%m-%%d-%%H%%M%%S').png\""
-    return string.format(fmt, target, shotDir)
+	local fmt = "grimblast --notify copysave %s \"%s/$(date +'%%Y-%%m-%%d-%%H%%M%%S').png\""
+	return string.format(fmt, target, shotDir)
 end
 
--- Wrapped actions to prevent long lines rule trigger
-local toggle_max = function()
-    hl.dispatch(hl.dsp.window.fullscreen({ mode = "maximized", action = "toggle" }))
+local function toggleView(imode)
+	return function()
+		if imode ~= "float" then
+			hl.dispatch(hl.dsp.window.fullscreen({ mode = imode, action = "toggle" }))
+		else
+			hl.dispatch(hl.dsp.window.float({ action = "toggle" }))
+		end
+	end
 end
 
-local toggle_full = function()
-    hl.dispatch(hl.dsp.window.fullscreen({ mode = "fullscreen", action = "toggle" }))
-end
+local binds = {
+	[mod] = {
+		-- View mode control
+		["D"] = toggleView("maximized"),
+		["F"] = toggleView("fullscreen"),
 
-local toggle_float = function()
-    hl.dispatch(hl.dsp.window.float({ action = "toggle" }))
-end
+		-- Special workspace triggers
+		["M"] = hl.dsp.workspace.toggle_special("social"),
+		["S"] = hl.dsp.workspace.toggle_special("stream"),
+		["T"] = hl.dsp.workspace.toggle_special("tech"),
 
--- Headless monitor streaming zone trigger
-local toggle_stream_zone = function()
-    hl.exec_cmd("hyprctl output \"create headless\" &")
-    local term_cmd = string.format("hyprctl dispatch \"hl.dsp.exec_cmd('exec [workspace 9 silent] %s')\" &", _G.cfg.terminal)
-    hl.exec_cmd(term_cmd)
-    local mirror_cmd = "hyprctl dispatch \"hl.dsp.exec_cmd('exec [float; size 480 270; move 1430 50] wl-mirror HEADLESS-1')\" &"
-    hl.exec_cmd(mirror_cmd)
-end
+		--Apps and session
+		["E"]       = hl.dsp.exec_cmd(_G.cfg.terminal .. " -e " .. _G.cfg.fileManager),
+		["Q"]       = hl.dsp.window.close(),
+		["L"]       = hl.dsp.exec_cmd(lock_cmd),
+		["RETURN"]  = hl.dsp.exec_cmd(_G.cfg.terminal),
+		["SUPER_L"] =
+		{ hl.dsp.exec_cmd("rofi -show drun"), { release = true } },
 
--- Core layout table
-local bindings = {
-    -- Apps and session
-    { combo = mod .. " + Return",  run = hl.dsp.exec_cmd(_G.cfg.terminal) },
-    { combo = mod .. " + E",       run = hl.dsp.exec_cmd(_G.cfg.terminal .. " -e " .. _G.cfg.fileManager) },
-    { combo = mod .. " + Q",       run = hl.dsp.window.close() },
-    { combo = mod .. " + N",       run = hl.dsp.exec_cmd("swaync-client -t -sw") },
-    { combo = mod .. " + SUPER_L", run = hl.dsp.exec_cmd("rofi -show drun"), opts = { release = true } },
-    { combo = mod .. " + L", run = hl.dsp.exec_cmd(
-        "hyprlock --config ~/.config/hyprlock/Hyprlock-Styles/Style-1/hyprlock.conf"
-    ) },
+		-- Window control modes
+		["SEMICOLON"]  =
+			{
+				hl.dsp.window.resize({ x = -20, y = 0, relative = true }),
+				{repeating = true}
+			},
+		["APOSTROPHE"] =
+			{
+				hl.dsp.window.resize({ x = 20, y = 0, relative = true }),
+				{repeating = true}
+			},
 
-    -- Screenshots
-    { combo = mod .. " + SHIFT + S", run = hl.dsp.exec_cmd(shot("active")) },
-    { combo = "PRINT",               run = hl.dsp.exec_cmd(shot("area")) },
-    { combo = "SHIFT + PRINT",       run = hl.dsp.exec_cmd(shot("screen")) },
+		-- Mouse window iteractions
+		["mouse:272"] = { hl.dsp.window.drag(), { mouse = true } },
+		["mouse:273"] = { hl.dsp.window.resize(), { mouse = true } },
 
-    -- Brightness & volume
-    { combo = "XF86MonBrightnessUp",   run = hl.dsp.exec_cmd("brightnessctl s 5%+") },
-    { combo = "XF86MonBrightnessDown", run = hl.dsp.exec_cmd("brightnessctl s 5%-") },
-    { combo = "XF86AudioRaiseVolume",  run = hl.dsp.exec_cmd("wpctl set-volume @DEFAULT_AUDIO_SINK@ 2%+ -l 1.5") },
-    { combo = "XF86AudioLowerVolume",  run = hl.dsp.exec_cmd("wpctl set-volume @DEFAULT_AUDIO_SINK@ 2%-") },
+		-- Mouse workspace navigation
+		["mouse_down"] = hl.dsp.focus({ workspace = "e+1" }),
+		["mouse_up"]   = hl.dsp.focus({ workspace = "e-1" }),
+	},
 
-    -- Media keys
-    { combo = "XF86AudioMute",    run = hl.dsp.exec_cmd("wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle") },
-    { combo = "XF86AudioMicMute", run = hl.dsp.exec_cmd("wpctl set-mute @DEFAULT_AUDIO_SOURCE@ toggle") },
-    { combo = "XF86AudioPlay",    run = hl.dsp.exec_cmd("playerctl play-pause") },
-    { combo = "XF86AudioPause",   run = hl.dsp.exec_cmd("playerctl play-pause") },
-    { combo = "XF86AudioNext",    run = hl.dsp.exec_cmd("playerctl next") },
-    { combo = "XF86AudioPrev",    run = hl.dsp.exec_cmd("playerctl previous") },
+	[mod .. " + SHIFT"] = {
+		-- Move windows
+		["left"]  = hl.dsp.window.move({ direction = "l" }),
+		["right"] = hl.dsp.window.move({ direction = "r" }),
+		["up"]    = hl.dsp.window.move({ direction = "u" }),
+		["down"]  = hl.dsp.window.move({ direction = "d" }),
+	},
 
-    -- Focus management
-    { combo = mod .. " + left",  run = hl.dsp.focus({ direction = "left" }) },
-    { combo = mod .. " + right", run = hl.dsp.focus({ direction = "right" }) },
-    { combo = mod .. " + up",    run = hl.dsp.focus({ direction = "up" }) },
-    { combo = mod .. " + down",  run = hl.dsp.focus({ direction = "down" }) },
+	["SHIFT"] = {
+		["PRINT"] = hl.dsp.exec_cmd(shot("screen")),
+	},
 
-    -- Move windows
-    { combo = mod .. " + SHIFT + left",  run = hl.dsp.window.move({ direction = "l" }) },
-    { combo = mod .. " + SHIFT + right", run = hl.dsp.window.move({ direction = "r" }) },
-    { combo = mod .. " + SHIFT + up",    run = hl.dsp.window.move({ direction = "u" }) },
-    { combo = mod .. " + SHIFT + down",  run = hl.dsp.window.move({ direction = "d" }) },
+	[mod .. " + ALT_L"] = {
+		["SPACE"] = toggleView("float"),
 
-    -- Window control modes
-    { combo = mod .. " + D",         run = toggle_max },
-    { combo = mod .. " + F",         run = toggle_full },
-    { combo = "SUPER + ALT + SPACE", run = toggle_float },
-    { combo = mod .. " + SEMICOLON", run = hl.dsp.window.resize({ x = -20, y = 0, relative = true }) },
-    { combo = mod .. " + APOSTROPHE", run = hl.dsp.window.resize({ x = 20, y = 0, relative = true }) },
+		-- Relocate windows to special workspaces
+		["M"] = hl.dsp.window.move({ workspace = "special:social", follow = false }),
+		["S"] = hl.dsp.window.move({ workspace = "special:stream", follow = false }),
+		["T"] = hl.dsp.window.move({ workspace = "special:tech", follow = false }),
+	},
 
-    -- Mouse window interactions
-    { combo = mod .. " + mouse:272", run = hl.dsp.window.drag(), opts = { mouse = true } },
-    { combo = mod .. " + mouse:273", run = hl.dsp.window.resize(), opts = { mouse = true } },
+	["ALT_L"] = {
+		-- Focus managment
+		["H"] = hl.dsp.focus({ direction = "left" }),
+		["L"] = hl.dsp.focus({ direction = "right" }),
+		["K"] = hl.dsp.focus({ direction = "up" }),
+		["J"] = hl.dsp.focus({ direction = "down" }),
+	},
 
-    -- Mouse workspace navigation
-    { combo = mod .. " + mouse_down", run = hl.dsp.focus({ workspace = "e+1" }) },
-    { combo = mod .. " + mouse_up",   run = hl.dsp.focus({ workspace = "e-1" }) },
+	[""] = {
+		["PRINT"] = hl.dsp.exec_cmd(shot("area")),
+		["ALT_R"] = hl.dsp.exec_cmd("swaync-client -t -sw"),
 
-    -- Special workspace triggers
-    { combo = mod .. " + M", run = hl.dsp.workspace.toggle_special("social") },
-	{ combo = mod .. " + S", run = hl.dsp.workspace.toggle_special("stream") },
-    { combo = mod .. " + T", run = hl.dsp.workspace.toggle_special("tech") },
+		-- Brightness and volume
+		["XF86MonBrightnessUp"]   =
+			{ hl.dsp.exec_cmd("brightnessctl s 5%+"), {repeating = true} },
+		["XF86MonBrightnessDown"] =
+			{ hl.dsp.exec_cmd("brightnessctl s 5%-"), {repeating = true} },
+		["XF86AudioRaiseVolume"]  =
+			{
+				hl.dsp.exec_cmd("wpctl set-volume @DEFAULT_AUDIO_SINK@ 2%+"),
+				{repeating = true}
+			},
+		["XF86AudioLowerVolume"]  =
+			{
+				hl.dsp.exec_cmd("wpctl set-volume @DEFAULT_AUDIO_SINK@ 2%-"),
+				{repeating = true}
+			},
 
-    -- Relocate windows to special workspaces
-    { combo = "SUPER + ALT + S", run = hl.dsp.window.move({ workspace = "special:stream", follow = false }) },
-    { combo = "SUPER + ALT + M", run = hl.dsp.window.move({ workspace = "special:social", follow = false }) },
-    { combo = "SUPER + ALT + T", run = hl.dsp.window.move({ workspace = "special:tech", follow = false }) },
-
-    -- Headless 1080p Stream Monitor Toggle
-    { combo = mod .. " + CTRL + S", run = toggle_stream_zone },
+		-- Media keys
+		["XF86AudioMute"]    =
+			hl.dsp.exec_cmd("wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle"),
+		["XF86AudioMicMute"] =
+			hl.dsp.exec_cmd("wpctl set-mute @DEFAULT_AUDIO_SOURCE@ toggle"),
+		["XF86AudioPlay"]    =
+			hl.dsp.exec_cmd("playerctl play-pause"),
+		["XF86AudioPause"]   =
+			hl.dsp.exec_cmd("playerctl play-pause"),
+		["XF86AudioNext"]    =
+			hl.dsp.exec_cmd("playerctl next"),
+		["XF86AudioPrev"]    =
+			hl.dsp.exec_cmd("playerctl previous"),
+	}
 }
 
--- Execution loop & options parsing
-for _, b in ipairs(bindings) do
-    local opts = b.opts or {}
+-- Main keybinding loop
+for prefix, group in pairs(binds) do
+	for key, entry in pairs(group) do
+		local combo = (prefix == "") and key or (prefix .. " + " .. key)
 
-    if string.find(b.combo, "XF86") then
-        opts.locked = true
-        if string.find(b.combo, "Volume") or string.find(b.combo, "Brightness") then
-            opts.repeating = true
-        end
-    elseif string.find(b.combo, "SEMICOLON") or string.find(b.combo, "APOSTROPHE") then
-        opts.repeating = true
-    end
-
-    hl.bind(b.combo, b.run, opts)
+		if type(entry) == "table" then
+			hl.bind(combo, entry[1], entry[2])
+		else
+			hl.bind(combo, entry)
+		end
+	end
 end
 
--- Workspaces loop (1-10)
+-- Workspaces loop
 for i = 1, 10 do
-    local key = i % 10
-    hl.bind(mod .. " + " .. key, hl.dsp.focus({ workspace = i }))
-    hl.bind("SUPER + ALT + " .. key, hl.dsp.window.move({ workspace = i }))
+	local key = i % 10
+	hl.bind(mod .. " + " .. key, hl.dsp.focus({ workspace = i }))
+	hl.bind(mod .. "+ SHIFT + " .. key, hl.dsp.window.move({ workspace = i }))
 end
