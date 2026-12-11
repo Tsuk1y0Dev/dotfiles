@@ -33,14 +33,9 @@ setopt SHARE_HISTORY
 setopt INC_APPEND_HISTORY
 
 ## Aliases
-alias ga='git add .'
-alias gc='git commit -m'
-alias gp='git push'
-
 alias .='cd ./'
 alias ..='cd ..'
 alias ...='cd ../..'
-alias ll='ls -lah'
 alias grep='grep --color=auto'
 
 alias nv="nvim ."
