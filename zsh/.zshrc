@@ -43,8 +43,6 @@ alias ...='cd ../..'
 alias ll='ls -lah'
 alias grep='grep --color=auto'
 
-alias hack="echo 'Accessing global defense network...'; sleep 1; hollywood"
-
 alias nv="nvim ."
 
 alias kitty="kitty --single-instance"

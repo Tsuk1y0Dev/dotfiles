@@ -1,0 +1,77 @@
+configuration {
+    modi: "drun,run";
+    font: "JetBrainsMono Nerd Font 11";
+    show-icons: false;
+    drun-display-format: "{name}";
+}
+
+* {
+    /* Меняем глухой черный на глубокий полупрозрачный графит (75% прозрачности) */
+    bg:          rgba(15, 15, 15, 0.75); 
+    /* Чистый ослепительно белый для выделения */
+    bg-sel:      #ffffff;
+    /* Стальной серый для обычного текста (в цвет твоего @punctuation.bracket) */
+    fg:          #888888;
+    /* Глубокий черный текст на белом фоне при выборе (как твой Visual в Neovim) */
+    fg-sel:      #000000;
+    /* Делаем рамку чуть мягче, чтобы она не резала глаза на прозрачном фоне */
+    border-col:  rgba(255, 255, 255, 0.4);
+    background-color: transparent;
+}
+
+window {
+    /* Принудительно очищаем фон окна, чтобы работала альфа-прозрачность из переменной @bg */
+    background-color: @bg;
+    border: 1px; /* 1px выглядит более утонченно и аккуратно, чем 2px */
+    border-color: @border-col;
+    border-radius: 8px; /* Чуть увеличили скругление для современного вида */
+    width: 500px; /* Уменьшили до 500px, чтобы лаконичный список без иконок не выглядел пустым */
+    padding: 20px;
+}
+
+mainbox {
+    children: [ inputbar, listview ];
+}
+
+inputbar {
+    children: [ entry ];
+    padding: 0px 0px 12px 0px;
+}
+
+entry {
+    text-color: #ffffff;
+    placeholder: "Search...";
+    placeholder-color: #555555; /* Сделали плейсхолдер чуть темнее, в цвет номеров строк */
+}
+
+listview {
+    columns: 1;
+    lines: 6; /* 6 строк вместо 8 — меню станет компактнее и эстетичнее */
+    cycle: true;
+    spacing: 4px;
+    scrollbar: false; /* ОТКЛЮЧИЛ скроллбар — без иконок он визуально перегружает монохромный минимализм */
+    border: 0px; 
+}
+
+element {
+    padding: 8px 12px; /* Чуть добавили воздуха по вертикали внутри элементов */
+    border-radius: 4px;
+}
+
+element-text {
+    background-color: transparent;
+    text-color:       inherit;
+}
+
+/* Обычное состояние элементов списка: наследуют прозрачный фон */
+element normal normal, element alternate normal {
+    background-color: transparent;
+    text-color:       @fg;
+}
+
+/* Выбранный элемент: жесткая инверсия (черный текст на ослепительно белом) */
+element selected normal {
+    background-color: @bg-sel;
+    text-color:       @fg-sel;
+}
+
