@@ -32,7 +32,7 @@ local binds = {
 		["S"] = hl.dsp.workspace.toggle_special("stream"),
 		["T"] = hl.dsp.workspace.toggle_special("tech"),
 
-		--Apps and session
+		-- Apps and session
 		["E"]       = hl.dsp.exec_cmd(_G.cfg.terminal .. " -e " .. _G.cfg.fileManager),
 		["Q"]       = hl.dsp.window.close(),
 		["L"]       = hl.dsp.exec_cmd(lock_cmd),
@@ -67,6 +67,11 @@ local binds = {
 		["right"] = hl.dsp.window.move({ direction = "r" }),
 		["up"]    = hl.dsp.window.move({ direction = "u" }),
 		["down"]  = hl.dsp.window.move({ direction = "d" }),
+
+		-- Relocate windows to special workspaces
+		["M"] = hl.dsp.window.move({ workspace = "special:social", follow = false }),
+		["S"] = hl.dsp.window.move({ workspace = "special:stream", follow = false }),
+		["T"] = hl.dsp.window.move({ workspace = "special:tech", follow = false }),
 	},
 
 	["SHIFT"] = {
@@ -75,11 +80,6 @@ local binds = {
 
 	[mod .. " + ALT_L"] = {
 		["SPACE"] = toggleView("float"),
-
-		-- Relocate windows to special workspaces
-		["M"] = hl.dsp.window.move({ workspace = "special:social", follow = false }),
-		["S"] = hl.dsp.window.move({ workspace = "special:stream", follow = false }),
-		["T"] = hl.dsp.window.move({ workspace = "special:tech", follow = false }),
 	},
 
 	["ALT_L"] = {
