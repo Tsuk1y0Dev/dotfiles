@@ -25,7 +25,8 @@ return {
 					"html",
 					"cssls",
 					"intelephense",
-					"marksman"
+					"marksman",
+					"kotlin_lsp"
 				},
 				automatic_installation = true,
 			})
@@ -78,6 +79,7 @@ return {
 			vim.lsp.config('cssls', {})
 			vim.lsp.config('intelephense', {})
 			vim.lsp.config('ts_ls', {})
+			vim.lsp.config('kotlin_lsp', {})
 
 			vim.lsp.config('qmlls', {
 				cmd = { "qmlls", "-E" },
@@ -95,7 +97,8 @@ return {
 				"intelephense",
 				"ts_ls",
 				"qmlls",
-				"marksman"
+				"marksman",
+				"kotlin_lsp"
 			}
 			for _, server in ipairs(servers) do
 				vim.lsp.enable(server)
@@ -103,3 +106,4 @@ return {
 		end,
 	}
 }
+
