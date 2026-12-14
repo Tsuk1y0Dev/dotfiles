@@ -13,7 +13,7 @@
   "mini.splitjoin": { "branch": "main", "commit": "f40a3f239ced93213d7dd5ef9a4aee6f5df7f83d" },
   "mini.surround": { "branch": "main", "commit": "77f376bdebb3440ad13bc40b48062b29bccb7577" },
   "nvim-autopairs": { "branch": "master", "commit": "3172f40c16563db871a58f20d205c710ad782311" },
-  "nvim-lspconfig": { "branch": "master", "commit": "6b6f65de414c5e5962ce4f68e2a73bb4affcf334" },
+  "nvim-lspconfig": { "branch": "master", "commit": "12d2657589e5702400c5273a0c9754789c7b2d92" },
   "nvim-treesitter": { "branch": "main", "commit": "194492ac65136f5ad94e1815624cc8c2c59851c1" },
   "nvim-web-devicons": { "branch": "master", "commit": "f7a6f1276208888ccea56ffb0f28cf4262b6b3ba" },
   "oil.nvim": { "branch": "master", "commit": "4111fbea7a68b1f64527f3e531f78be895b286ee" },
