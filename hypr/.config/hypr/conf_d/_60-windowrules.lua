@@ -1,8 +1,9 @@
 -- Window rules
 hl.window_rule({
-	name           = "suppress-maximize-events",
+	name           = "suppress-maximize-events & no_anim",
 	match          = { class = ".*" },
 	suppress_event = "maximize",
+	no_anim        = true
 })
 
 hl.window_rule({
@@ -63,4 +64,10 @@ hl.layer_rule({
 	name  = "rofi-blur",
 	match = { namespace = "^rofi$" },
 	blur  = true,
+})
+
+hl.layer_rule({
+	name    = "no_anim",
+	match   = { namespace = ".*" },
+	no_anim = true
 })
