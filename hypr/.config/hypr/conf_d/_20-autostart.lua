@@ -14,6 +14,7 @@ local services = {
 	{ "proxyrun Telegram",                                     3 },
 	{ "proxyrun vesktop",                                      3 },
 	{ "feishin",                                               4 },
+	{ "quickshell",                                            5 }
 }
 
 hl.on("hyprland.start", function()

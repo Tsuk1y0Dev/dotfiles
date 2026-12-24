@@ -39,6 +39,7 @@ local binds = {
 		["RETURN"]  = hl.dsp.exec_cmd(_G.cfg.terminal),
 		["SUPER_L"] =
 		{ hl.dsp.exec_cmd("rofi -show drun"), { release = true } },
+		["B"]       = hl.dsp.global( "quickshell:toggleBar" ),
 
 		-- Window control modes
 		["SEMICOLON"]  =
