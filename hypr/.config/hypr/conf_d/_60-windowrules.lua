@@ -3,7 +3,7 @@ hl.window_rule({
 	name           = "suppress-maximize-events & no_anim",
 	match          = { class = ".*" },
 	suppress_event = "maximize",
-	no_anim        = true
+	no_anim        = true,
 })
 
 hl.window_rule({
@@ -61,13 +61,14 @@ hl.window_rule({
 
 -- Layer rules
 hl.layer_rule({
-	name  = "rofi-blur",
-	match = { namespace = "^rofi$" },
-	blur  = true,
-})
+	name  = "fuzzel-blur",
+	match = { namespace = "^fuzzel$" },
+	dim_around = true
+}) -- blur doesn't work yet, so dim_around here :(
 
 hl.layer_rule({
 	name    = "no_anim",
 	match   = { namespace = ".*" },
 	no_anim = true
 })
+

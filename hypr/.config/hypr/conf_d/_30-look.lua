@@ -31,7 +31,7 @@ hl.config({
 			size     = 5,
 			passes   = 3,
 			vibrancy = 0.0,
-			xray     = true
+			xray     = false
 		}
 	},
 	animations = { enabled = false },

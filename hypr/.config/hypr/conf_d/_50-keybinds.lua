@@ -38,7 +38,7 @@ local binds = {
 		["L"]       = hl.dsp.exec_cmd(lock_cmd),
 		["RETURN"]  = hl.dsp.exec_cmd(_G.cfg.terminal),
 		["SUPER_L"] =
-		{ hl.dsp.exec_cmd("rofi -show drun"), { release = true } },
+		{ hl.dsp.exec_cmd("fuzzel --namespace=fuzzel"), { release = true } },
 		["B"]       = hl.dsp.global( "quickshell:toggleBar" ),
 
 		-- Window control modes
