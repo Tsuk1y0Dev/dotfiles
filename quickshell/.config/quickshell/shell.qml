@@ -8,7 +8,7 @@ PanelWindow {
 	id: bar
 	implicitHeight: 30
 	color: "transparent"
-	visible: true
+	visible: false
 
 	anchors {
 		top: true
