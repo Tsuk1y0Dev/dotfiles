@@ -37,3 +37,27 @@ vim.opt.swapfile = false
 vim.opt.backup = false
 vim.opt.writebackup = false
 
+-- Auto-root on startup
+-- Функция для перехода в корень проекта по пути файла
+function _G.set_project_root(filepath)
+	if not filepath or filepath == "" then return end
+
+	local clean_path = filepath:gsub(".*oil://", "")
+	local path = vim.fn.fnamemodify(clean_path, ":p")
+	local target_dir = vim.fn.isdirectory(path) == 1 and path or vim.fs.dirname(path)
+
+	if not vim.uv.fs_stat(target_dir) then return end
+
+	local root = vim.fs.root(target_dir, {
+		".git",
+		"pubspec.yaml",
+		"lazy-lock.json",
+		"package.json",
+		"Cargo.toml",
+		"go.mod",
+	})
+
+	vim.uv.chdir(root or target_dir)
+end
+
+

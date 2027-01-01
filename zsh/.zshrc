@@ -1,48 +1,33 @@
-## Prompt (keep near top)
-if [[ -r "${XDG_CACHE_HOME:-$HOME/.cache}/p10k-instant-prompt-${(%):-%n}.zsh" ]]; then
-  source "${XDG_CACHE_HOME:-$HOME/.cache}/p10k-instant-prompt-${(%):-%n}.zsh"
-fi
-
-## Oh My Zsh
-export ZSH="$HOME/.oh-my-zsh"
-ZSH_THEME="powerlevel10k/powerlevel10k"
-ZSH_DISABLE_COMPFIX=true
-
-plugins=(
-  git
-  zsh-autosuggestions
-  zsh-syntax-highlighting
-  z
-)
-
-source "$ZSH/oh-my-zsh.sh"
-
 ## Environment
 export ANDROID_HOME="$HOME/Development/Android/sdk"
-export PATH="$PATH:$ANDROID_HOME/emulator"
-export PATH="$PATH:$ANDROID_HOME/platform-tools"
-export PATH="$HOME/Development/Android/flutter/bin:$PATH"
-export PATH="$HOME/.rive/bin:$PATH"
+export PATH="$HOME/Development/Android/flutter/bin:$HOME/.rive/bin:$HOME/.local/bin:$PATH:$ANDROID_HOME/emulator:$ANDROID_HOME/platform-tools"
 export SUDO_EDITOR="nvim"
+export EDITOR="nvim"
+export VISUAL="nvim"
 export DOTNET_ROLL_FORWARD="LatestMajor"
 
 ## History and shell behavior
+HISTFILE=~/.zsh_history
+HISTSIZE=10000
+SAVEHIST=10000
 setopt HIST_IGNORE_ALL_DUPS
 setopt HIST_REDUCE_BLANKS
 setopt SHARE_HISTORY
 setopt INC_APPEND_HISTORY
+
+## Fast native completion (без Oh My Zsh)
+autoload -Uz compinit && compinit -C
+zstyle ':completion:*' menu select
+zstyle ':completion:*' matcher-list 'm:{a-z}={A-Za-z}'
 
 ## Aliases
 alias .='cd ./'
 alias ..='cd ..'
 alias ...='cd ../..'
 alias grep='grep --color=auto'
-
 alias nv="nvim ."
-
 alias kitty="kitty --single-instance"
 alias scandoc='scanimage -d "pixma:04A9173B_238099"'
-
 
 ## Functions
 clip() {
@@ -95,12 +80,11 @@ ex() {
 }
 
 command_not_found_handler() {
-	echo "Nice typo: '$1'. Enjoy the train."
-	sl
-	return 127
+  echo "Nice typo: '$1'. Enjoy the train."
+  sl
+  return 127
 }
 
-## Custom functions
 fav-wall() {
   local num=$1
   local desc=$2
@@ -120,30 +104,21 @@ fav-wall() {
   echo "| **$num** | \`$file_lower\` | ${desc:-No description} | ${tags:-#general} |" >> "$fav_file"
 }
 
-
-## Prompt config
-[[ ! -f ~/.p10k.zsh ]] || source ~/.p10k.zsh
-
-## Syntax highlighting
+## Prompt
+source /usr/share/zsh/plugins/zsh-autosuggestions/zsh-autosuggestions.zsh
+source /usr/share/zsh/plugins/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh
 
 ZSH_HIGHLIGHT_STYLES[command]='fg=255,bold'
 ZSH_HIGHLIGHT_STYLES[alias]='fg=255,bold'
 ZSH_HIGHLIGHT_STYLES[builtin]='fg=255,bold'
 ZSH_HIGHLIGHT_STYLES[function]='fg=255,bold'
-
 ZSH_HIGHLIGHT_STYLES[unknown-token]='fg=239,italic'
-
 ZSH_HIGHLIGHT_STYLES[path]='fg=250'
 ZSH_HIGHLIGHT_STYLES[path_prefix]='fg=244'
-
 ZSH_HIGHLIGHT_STYLES[single-hyphen-option]='fg=247'
 ZSH_HIGHLIGHT_STYLES[double-hyphen-option]='fg=247'
-
 ZSH_HIGHLIGHT_STYLES[string]='fg=243,italic'
-
 ZSH_HIGHLIGHT_STYLES[assign]='fg=245'
 
-unset HISTFILE
-
-
-export PATH="$PATH:/home/tsuk1y0/.local/bin"
+eval "$(starship init zsh)"
+eval "$(zoxide init --cmd cd zsh)"
