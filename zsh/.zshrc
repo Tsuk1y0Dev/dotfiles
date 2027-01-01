@@ -15,7 +15,7 @@ setopt HIST_REDUCE_BLANKS
 setopt SHARE_HISTORY
 setopt INC_APPEND_HISTORY
 
-## Fast native completion (без Oh My Zsh)
+## Fast native completion
 autoload -Uz compinit && compinit -C
 zstyle ':completion:*' menu select
 zstyle ':completion:*' matcher-list 'm:{a-z}={A-Za-z}'
@@ -28,6 +28,13 @@ alias grep='grep --color=auto'
 alias nv="nvim ."
 alias kitty="kitty --single-instance"
 alias scandoc='scanimage -d "pixma:04A9173B_238099"'
+
+## Bindkeys
+bindkey -s ^f "tmux-sessionizer\n"
+bindkey -s '\eh' "tmux-sessionizer -s 0\n"
+bindkey -s '\et' "tmux-sessionizer -s 1\n"
+bindkey -s '\en' "tmux-sessionizer -s 2\n"
+bindkey -s '\es' "tmux-sessionizer -s 3\n"
 
 ## Functions
 clip() {

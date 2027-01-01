@@ -45,7 +45,7 @@ function M.setup()
 		M.toggle("main")
 	end, { desc = "Toggle main terminal" })
 
-	vim.keymap.set({ "n", "t", "i" }, "<M-t>", function()
+	vim.keymap.set({ "n", "t", "i" }, "<C-t>", function()
 		M.toggle("side")
 	end, { desc = "Toggle side terminal" })
 
