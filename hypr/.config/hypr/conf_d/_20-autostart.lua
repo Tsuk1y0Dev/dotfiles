@@ -6,7 +6,7 @@ local services = {
 	"systemctl --user import-environment WAYLAND_DISPLAY XDG_CURRENT_DESKTOP",
 	"awww-daemon",
 	"swaync",
-	"[workspace special:kitty silent] kitty --single-instance",
+	"foot --server",
 
 	-- Software
 	{ "carla " .. home .. "/System/Configs/Carla/First.carxp", 1 },
